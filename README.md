@@ -1,6 +1,6 @@
 # Sample-aware TCR repertoire overlap
 
-Quantify within-sample clonal sharing across cell groups using precomputed, opaque clonotype labels. Report unique clones, shared counts, directional proportions, and Jaccard overlap.
+This code compares precomputed clonotype labels between cell groups in each sample. It reports unique and shared clones, the proportion of clones shared in either direction and Jaccard overlap.
 
 ![Synthetic example](examples/output/overview.svg)
 
@@ -31,14 +31,12 @@ One row per cell with `sample`, `group`, and an opaque `clone` identifier. Clono
 
 
 
-## Interpretation and limitations
+Clone overlap depends on sequencing depth and on how clones were assigned upstream. The code keeps samples separate, and the example uses simulated clone labels with no receptor sequences.
 
-Clone overlap depends on sequencing depth and upstream clone definitions. IDs are never pooled across biological samples. The synthetic demonstration contains no actual receptor sequences.
-
-The Python example uses arbitrary identifiers and fixed random seeds; the tests check data integrity, not biological validation. The workflow is adapted from transferable analysis methods, with institution-specific code, sensitive metadata, and research datasets excluded.
+The tests check overlap calculations and sample handling using simulated clone IDs. No unpublished data or institution-specific code is included.
 
 [Back to the computational biology portfolio](https://github.com/HarshJindia)
 
-## Development history
+## Source notes
 
-The underlying research workflow predates this public repository. Related original analysis scripts in the HPC source archive have recorded last-modified dates of **October 1 and October 23, 2026**. The portable implementation, synthetic demonstration and documentation were prepared for public release on **December 2, 2026**. Git commits record the portfolio publication and refactoring rather than the dates of the original research. Archive timestamps indicate recorded source-file modification dates, not a complete version history.
+This example was adapted from earlier HPC workflows and uses public or simulated inputs. The [source history](historical-source/README.md) records the original file timestamps; Git commits record the public release.
